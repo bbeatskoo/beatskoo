@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DJ Koo Résumé</title>
+<meta name="claude:search" content="A dark, gothic-styled one-page DJ profile for DJ Koo (Beatskoo), an open-format DJ in Taipei, in black with metal silver and crimson, listing current residencies. Visitors read the bio, browse selected gigs with event posters, music styles, a list of Mixcloud mixes and a photo gallery, then fill a booking request. Switchable between Chinese and English. Also called a DJ press kit, EPK or résumé site.">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Oswald:wght@400;500;600&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a club DJ's press kit, dark and dramatic
+   IDEA a nightclub flyer: black room, silver type, red stage light
+   PICTURE his live photo full-bleed under a crimson glow, name in gothic capitals
+   COLOUR black ground, metal silver ink, crimson + blood red light
+   TYPE Cinzel for names and headings, Oswald + Noto Sans TC for text
+   LAYOUT full-screen hero, then about + cards, styles, gallery grid, booking form, footer */
+:root{color-scheme:dark;--bg:#050505;--bg2:#111;--bg3:#1b1b1b;--ink:#f2f2f2;--sil:#c0c0c0;--dim:#8f8f8f;--red:#dc143c;--blood:#8b0000;--line:#2c2c2c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Oswald,"Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h2{font:800 clamp(30px,4.4vw,48px)/1.1 Cinzel,"Noto Sans TC",serif;letter-spacing:.02em;margin:0 0 10px;color:#fff;text-wrap:balance}
+.band{padding-block:clamp(48px,7vw,104px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--dim);max-width:62ch;margin:0 0 36px;font-family:"Noto Sans TC",sans-serif}
+.rule{width:72px;height:2px;background:linear-gradient(90deg,var(--red),transparent);margin:0 0 22px}
+a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:fixed;inset:0 0 auto;z-index:20;background:rgba(8,8,8,.85);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding:6px max(5vw,16px)}
+.nav .wrap{display:flex;align-items:center;gap:8px 28px;flex-wrap:wrap}
+.logo{font:800 22px/1 Cinzel,serif;text-decoration:none;color:#fff;margin-right:auto;letter-spacing:.06em}
+.logo img{height:40px;width:auto;display:block}
+.nav nav{display:flex;flex-wrap:wrap;gap:0 24px}
+.nav nav a{color:var(--sil);text-decoration:none;font-size:15px;letter-spacing:.08em;min-height:44px;display:inline-flex;align-items:center;border-bottom:2px solid transparent}
+.nav nav a:hover,.nav nav a:focus-visible{color:#fff;border-color:var(--red)}
+.lang{display:flex;gap:6px}
+.lang button{background:transparent;border:1px solid #555;color:var(--sil);border-radius:4px;font:500 14px Oswald,sans-serif;min-width:44px;min-height:36px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--sil);color:#000;border-color:var(--sil)}
+@media(max-width:640px){.nav nav{order:3;width:100%;gap:0 16px}.nav nav a{font-size:14px;min-height:38px}}
+</style>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="#home"><img src="img/logo-sm.webp" alt="Beatskoo" width="120" height="47"></a>
+  <nav>
+    <a href="#about" data-en="About">關於</a><a href="#styles" data-en="Styles">風格</a><a href="#music" data-en="Mixes">音樂</a><a href="#gallery" data-en="Gallery">照片</a><a href="#albums" data-en="Albums">相簿</a><a href="#contact" data-en="Booking">聯絡</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language"><button id="zh" aria-pressed="true">中</button><button id="en" aria-pressed="false">EN</button></div>
+</div></header>
+
+<style>
+.hero{position:relative;min-height:min(100svh,940px);display:grid;place-items:center;overflow:hidden;text-align:center;padding:110px max(5vw,16px) 70px}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%;opacity:.42;filter:grayscale(.4) contrast(1.1)}
+@media(min-width:900px){.hero>img{left:auto;right:0;width:50%;opacity:.95;filter:none;object-position:50% 20%;-webkit-mask-image:linear-gradient(to right,transparent,#000 40%);mask-image:linear-gradient(to right,transparent,#000 40%)}.hero{place-items:center start}.hc{max-width:56%;text-align:left}.hero .btns{justify-content:flex-start}.hero .stats{margin-left:0}.hero h1 .hlogo{margin:0}}
+.glow{position:absolute;inset:0;background:radial-gradient(circle at 20% 55%,rgba(139,0,0,.55),transparent 55%),radial-gradient(circle at 82% 20%,rgba(220,20,60,.35),transparent 50%),linear-gradient(180deg,rgba(0,0,0,.2),rgba(5,5,5,1) 96%)}
+.notes{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.notes i{position:absolute;bottom:-40px;font-style:normal;color:rgba(192,192,192,.55);font-size:22px;animation:up linear infinite}
+@keyframes up{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:1}90%{opacity:.8}100%{transform:translateY(-105svh) rotate(300deg);opacity:0}}
+.hc{position:relative;z-index:2;max-width:900px}
+.hero .pre{font:500 16px Oswald,sans-serif;letter-spacing:.3em;color:var(--sil);margin:0 0 6px}
+.hero h1{font:800 clamp(56px,12vw,150px)/.95 Cinzel,serif;margin:0;color:#fff;letter-spacing:.04em;text-shadow:0 0 30px rgba(220,20,60,.45),0 4px 0 #000}
+.hero h1 .hlogo{width:min(92vw,760px);height:auto;margin:0 auto;filter:drop-shadow(0 0 24px rgba(0,150,255,.35))}
+.genres{font:500 clamp(16px,2.2vw,22px) Oswald,sans-serif;letter-spacing:.14em;color:var(--sil);margin:18px 0 30px}
+.res a{color:#fff;text-decoration-color:var(--red);text-underline-offset:4px}
+.res{font-family:"Noto Sans TC",Oswald,sans-serif;color:#ddd;margin:-14px 0 28px;font-size:15px}
+.btns{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 26px;border-radius:4px;font:600 16px Oswald,"Noto Sans TC",sans-serif;letter-spacing:.08em;text-decoration:none;border:1px solid var(--sil);color:#fff;background:transparent;cursor:pointer;transition:.25s}
+.btn.red{background:linear-gradient(135deg,var(--blood),var(--red));border-color:var(--red)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(220,20,60,.35)}
+.btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:44px auto 0;max-width:760px}
+.stats div{background:rgba(8,8,8,.82);padding:14px 8px}
+.stats b{display:block;font:800 clamp(24px,3.4vw,34px)/1.1 Cinzel,serif;color:#fff}
+.stats span{font-size:13px;color:var(--dim);letter-spacing:.06em}
+@media(max-width:560px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="hero" id="home">
+  <img src="img/hero.jpg" alt="">
+  <div class="glow"></div>
+  <div class="notes" id="notes" aria-hidden="true"></div>
+  <div class="hc">
+    <p class="pre">DJ KOO ・ TAIPEI</p>
+    <h1><img class="hlogo" src="img/logo.webp" alt="BEATSKOO" width="1200" height="474"></h1>
+    <p class="genres">OPEN FORMAT ・ HIP-HOP ・ K-POP ・ 華語流行</p>
+    <p class="res"><span data-en="Resident DJ at">駐場：</span><a href="https://www.instagram.com/m3bistro/">M3 Bistro</a> ・ <a href="https://www.instagram.com/loading_taipei/">Loading Taipei</a> ・ <a href="https://www.instagram.com/prohibition.taipei/">Prohibition Taipei</a> ・ <a href="https://www.instagram.com/bonnenouvelle.ximen/">Bonne Nouvelle <span data-en="Ximen">西門</span></a> ・ <a href="https://www.instagram.com/pipe_music_bar/">Pipe Music Bar</a></p>
+    <div class="btns"><a class="btn red" href="#contact" data-en="Book a set">預約演出</a><a class="btn" href="https://ig.me/m/bbeatskoo" data-en="DM on Instagram">IG 私訊</a><a class="btn" href="#about" data-en="Experience">查看經歷</a></div>
+    <div class="stats">
+      <div><b>5</b><span data-en="Current residencies">現役駐場</span></div>
+      <div><b>20+</b><span data-en="Selected gigs">演出紀錄</span></div>
+      <div><b>JP</b><span data-en="Tokyo showcase">東京演出</span></div>
+      <div><b>6</b><span data-en="Music styles">音樂風格</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.about .top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center;margin-bottom:clamp(48px,6vw,80px)}
+.about .bio p{font-family:"Noto Sans TC",Oswald,sans-serif;color:#ddd;margin:0 0 16px}
+.about .bio .hi{font:800 24px/1.3 Cinzel,"Noto Sans TC",serif;color:#fff}
+.frame{position:relative;border:1px solid #444;padding:10px;background:var(--bg2)}
+.frame::before{content:"";position:absolute;inset:-1px;border:1px solid var(--red);transform:translate(12px,12px);z-index:-1}
+.frame{z-index:0}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding:0;list-style:none}
+.tags li{border:1px solid #444;color:var(--sil);padding:4px 12px;font-size:14px;border-radius:2px}
+h3.sub{font:800 24px Cinzel,"Noto Sans TC",serif;color:#fff;margin:0 0 6px}
+.group{margin-top:40px}
+.group h4{font:600 19px Oswald,"Noto Sans TC",sans-serif;color:var(--sil);margin:0 0 16px;display:flex;align-items:center;gap:12px;letter-spacing:.04em}
+.group h4::before{content:"";width:10px;height:10px;background:var(--red);transform:rotate(45deg);flex:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:6px;overflow:hidden;transition:.25s;display:flex;flex-direction:column}
+.card:hover{border-color:#666;transform:translateY(-3px);box-shadow:0 14px 34px rgba(0,0,0,.8)}
+.card img{aspect-ratio:16/10;object-fit:cover;width:100%;border-bottom:1px solid var(--line)}
+.card .b{padding:16px 18px 18px}
+.card .d{font-size:13px;color:var(--red);letter-spacing:.08em;white-space:nowrap}
+.card h5{margin:4px 0 4px;font:600 18px/1.35 Oswald,"Noto Sans TC",sans-serif;color:#fff}
+.card p{margin:0;color:var(--dim);font-size:15px}
+.card .vig{display:inline-flex;align-items:center;min-height:32px;margin:10px 0 0 10px;font-size:14px;color:var(--red);text-decoration:none}
+.card .vig:hover{text-decoration:underline}
+.card .role{display:inline-block;margin-top:10px;font-size:13px;color:var(--sil);border:1px solid #444;padding:1px 10px;border-radius:2px}
+@media(max-width:760px){.about .top{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="about band" id="about"><div class="wrap">
+  <div class="top">
+    <div class="bio">
+      <h2 data-en="About DJ Koo">關於 DJ Koo</h2><div class="rule"></div>
+      <p class="hi" data-en="Hi, I'm DJ KOO.">你好，我是 DJ KOO。</p>
+      <p data-en="Coming from a street-dance background, I bring a deep love of music together with DJ and turntable culture, to give dancers and crowds a sound worth listening to.">源於街舞背景，我將對音樂的深厚素養結合 DJ 唱盤文化，致力於為舞者及觀眾帶來優質的聽感體驗。</p>
+      <p data-en="I carry a dancer's body memory of rhythm into turntable art, moving between Mandarin, Western pop, K-Pop and electronic beats, always digging for new sides of music.">將肢體對節奏的記憶融入唱盤藝術，遊走於華語、歐美流行、K-Pop 與各式電子節奏之間，並熱衷於挖掘音樂的不同面向，用細膩的接歌技巧為每場派對注入高品質的靈魂。</p>
+      <p data-en="I'm an open-format DJ at home in Mandarin, Western and K-Pop. I use turntable skills to lift the listening experience, and I've held residencies at several venues. Whether it's a commercial night or a party, I deliver steady, high-quality sets.">我是一名善於駕馭「華語、歐美、K-Pop」的 Open Format DJ。擅長結合唱盤技巧讓聽感提升，並擁有多處駐點放歌的實戰經歷。無論是商業場或派對，都能穩定輸出，帶給顧客高品質的派對體驗。</p>
+      <ul class="tags"><li>Open Format</li><li>Turntablism</li><li data-en="Street dance">街舞出身</li><li>Battle DJ</li><li>Taipei</li></ul>
+    </div>
+    <div class="frame"><img src="img/about.jpg" alt="DJ Koo 形象照"></div>
+  </div>
+
+  <h3 class="sub" data-en="Selected experience">精選演出經歷</h3><div class="rule"></div>
+  <div id="exp"></div>
+</div></section>
+
+<style>
+.styles{background:linear-gradient(180deg,var(--bg),#0d0204 50%,var(--bg))}
+.sg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.st{border:1px solid var(--line);background:rgba(17,17,17,.8);padding:22px;border-radius:6px;position:relative;overflow:hidden}
+.st::after{content:"";position:absolute;right:-40px;top:-40px;width:120px;height:120px;border-radius:50%;border:14px solid rgba(220,20,60,.18)}
+.st small{font-size:13px;color:var(--red);letter-spacing:.12em}
+.st h4{font:600 21px/1.3 Oswald,"Noto Sans TC",sans-serif;margin:6px 0 8px;color:#fff}
+.st p{margin:0;color:var(--dim)}
+.mixes{margin-top:48px;border:1px solid var(--line);border-radius:6px;background:var(--bg2);padding:clamp(18px,3vw,30px)}
+.mixhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-bottom:14px}
+.mixhead h3{margin:0}
+.ml{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.ml a{display:flex;align-items:center;gap:14px;min-height:56px;padding:8px 0;border-bottom:1px solid var(--line);text-decoration:none;color:#fff;font-family:"Noto Sans TC",Oswald,sans-serif}
+.ml a:hover{color:var(--red)}
+.ml .pl{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--red);display:grid;place-items:center;color:var(--red);font-size:13px}
+.ml .n{margin-left:auto;color:var(--dim);font:500 13px Oswald,sans-serif}
+@media(max-width:640px){.ml{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.sg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.sg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="styles band" id="styles"><div class="wrap">
+  <h2 data-en="Music styles">音樂風格</h2><div class="rule"></div>
+  <p class="lead" data-en="From sing-along hits to House, Global Bass and old-school Funk, tuned to the room and the hour.">從大家都會唱的流行金曲，到 House、Global Bass 和老派 Funk，依場地和時段調整。</p>
+  <div class="sg" id="sg"></div>
+  <div class="mixes" id="music">
+    <div class="mixhead">
+      <h3 class="sub" data-en="Latest mixes">最新作品</h3>
+      <div class="btns" style="justify-content:flex-start"><a class="btn red" href="https://www.mixcloud.com/royalmarks/" data-en="Listen on Mixcloud">到 Mixcloud 收聽</a><a class="btn" href="https://www.youtube.com/watch?v=9xpuZvd6zck" data-en="Watch on YouTube">YouTube 影片</a></div>
+    </div>
+    <ol class="ml" id="ml"></ol>
+  </div>
+</div></section>
+
+<style>
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.gal figure{margin:0;position:relative;overflow:hidden;border-radius:6px;border:1px solid var(--line);background:var(--bg2);cursor:zoom-in}
+.gal figure.wide{grid-column:1/-1}
+.gal figure.wide img{aspect-ratio:2025/900;object-fit:cover}
+.gal{grid-auto-flow:dense}
+.gal figure.b{grid-column:span 2;grid-row:span 2}
+.gal figure.t{grid-row:span 2}
+.gal figure.x{grid-column:span 2}
+.gal figure.x img{aspect-ratio:2/1}
+.gal figure.t img,.gal figure.t video{aspect-ratio:auto;height:100%}
+.gal video{width:100%;height:100%;object-fit:cover;display:block}
+.gal img{width:100%;height:100%;aspect-ratio:1;object-fit:cover;transition:.4s}
+.gal figure:hover img{transform:scale(1.05);opacity:.75}
+.gal figcaption{position:absolute;inset:auto 0 0;padding:28px 12px 10px;font:500 14px/1.4 Oswald,"Noto Sans TC",sans-serif;background:linear-gradient(transparent,rgba(0,0,0,.9));color:#fff}
+@media(max-width:760px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.94);display:none;place-items:center;padding:20px}
+.lb.on{display:grid}
+.lb video{max-height:84svh;max-width:min(92vw,1100px);border:1px solid #333;display:block}
+[hidden]{display:none!important}
+.lb img{max-height:84svh;max-width:min(92vw,1100px);object-fit:contain;border:1px solid #333}
+.lb p{color:var(--sil);text-align:center;margin:10px 0 0}
+.lb button{position:absolute;top:14px;right:14px;width:48px;height:48px;border-radius:50%;border:1px solid #666;background:#111;color:#fff;font-size:22px;cursor:pointer}
+</style>
+<section class="gallery band" id="gallery"><div class="wrap">
+  <h2 data-en="Event photos">活動照片</h2><div class="rule"></div>
+  <p class="lead" data-en="Flyers and moments from the booth. Tap a photo to enlarge.">活動海報與現場紀錄，點照片可放大。</p>
+  <div class="gal" id="gal"></div>
+</div></section>
+<style>
+.albums{padding-top:0}
+.album{border:1px solid var(--line);border-radius:8px;background:var(--bg2);padding:clamp(16px,2.5vw,26px);margin-top:18px}
+.album-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 20px;margin-bottom:14px}
+.album-h h3{margin:0;font:600 22px/1.3 Oswald,"Noto Sans TC",sans-serif;color:#fff}
+.album-h p{margin:2px 0 0;color:var(--dim);font-size:15px;font-family:"Noto Sans TC",sans-serif}
+.album-h .n{color:var(--red);font:500 14px Oswald,sans-serif;letter-spacing:.08em}
+.ast{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.ast button{flex:none;width:min(62vw,300px);aspect-ratio:3/2;padding:0;border:1px solid #333;border-radius:6px;overflow:hidden;background:#000;cursor:zoom-in;scroll-snap-align:start}
+.ast button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.ast img{width:100%;height:100%;object-fit:cover;transition:.3s}
+.ast button:hover img{transform:scale(1.04)}
+.lbnav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:1px solid #666;background:#111;color:#fff;font-size:20px;cursor:pointer}
+#lbp{left:12px}#lbn{right:12px}
+</style>
+<section class="albums band" id="albums"><div class="wrap">
+  <h3 class="sub" data-en="Event albums">活動相簿</h3><div class="rule"></div>
+  <div id="alb"></div>
+</div></section>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="照片"><button id="lbx" aria-label="關閉">×</button><button class="lbnav" id="lbp" aria-label="上一張" hidden>←</button><button class="lbnav" id="lbn" aria-label="下一張" hidden>→</button><div><img id="lbi" alt=""><video id="lbv" controls loop playsinline hidden></video><p id="lbc"></p></div></div>
+
+<style>
+.contact{background:var(--bg2);border-top:1px solid var(--line)}
+.ct{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px)}
+.types{list-style:none;padding:0;margin:0 0 26px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.types li{border:1px solid var(--line);background:var(--bg);padding:12px 14px;border-radius:4px}
+.types b{display:block;color:#fff;font-weight:600}
+.types span{font-size:14px;color:var(--dim)}
+.cl{list-style:none;padding:0;margin:0;display:grid;gap:2px}
+.cl li{display:flex;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--line)}
+.cl span{color:var(--dim)}
+.cl a,.cl strong{color:#fff;font-weight:500;overflow-wrap:anywhere}
+form{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:clamp(18px,3vw,30px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+form .full{grid-column:1/-1}
+label{display:block;font-size:14px;color:var(--sil);margin-bottom:6px;font-family:"Noto Sans TC",Oswald,sans-serif}
+input,select,textarea{width:100%;font:16px "Noto Sans TC",Oswald,sans-serif;color:#fff;background:var(--bg3);border:1px solid #3a3a3a;border-radius:4px;padding:11px 12px;min-height:46px;color-scheme:dark}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--red);outline-offset:1px;border-color:var(--red)}
+.out{grid-column:1/-1;display:none;border:1px solid var(--red);border-radius:4px;padding:14px;background:#140306}
+.out.on{display:block}
+.qr{display:flex;align-items:center;gap:18px;margin-top:22px;padding:14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);text-decoration:none}
+.qr img{width:120px;height:120px;border-radius:8px;flex:none}
+.qr b{display:block;color:#fff;font-size:18px}
+.qr span span{color:var(--dim);font-size:14px}
+.hint{margin:10px 0 0;font-size:14px;color:var(--dim);font-family:"Noto Sans TC",sans-serif}
+.out pre{white-space:pre-wrap;margin:0 0 12px;font:15px/1.6 "Noto Sans TC",sans-serif;color:#eee}
+@media(max-width:820px){.ct{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}.types{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="contact band" id="contact"><div class="wrap">
+  <h2 data-en="Contact &amp; booking">聯絡 &amp; 預約</h2><div class="rule"></div>
+  <div class="ct">
+    <div>
+      <ul class="types">
+        <li><b data-en="Club nights">夜店 Club</b><span data-en="Residency or guest set">駐場或客座</span></li>
+        <li><b data-en="Private parties">私人派對</b><span data-en="Birthdays, gatherings">生日、聚會</span></li>
+        <li><b data-en="Brand events">商業活動</b><span data-en="Launches, pop-ups">開幕、快閃、品牌</span></li>
+        <li><b data-en="Dance events">街舞活動</b><span>Battle ・ Cypher</span></li>
+      </ul>
+      <ul class="cl">
+        <li><span>Instagram</span><a href="https://www.instagram.com/bbeatskoo/">@bbeatskoo</a></li>
+        <li><span>Email</span><strong>bbeatskoo@gmail.com</strong></li>
+        <li><span>LINE ID</span><strong>Gugu0526</strong></li>
+        <li><span>Linktree</span><a href="https://linktr.ee/beatskoo">linktr.ee/beatskoo</a></li>
+        <li><span>Mixcloud</span><a href="https://www.mixcloud.com/royalmarks/">Beatskou</a></li>
+        <li><span>YouTube</span><a href="https://www.youtube.com/watch?v=9xpuZvd6zck" data-en="Watch video">觀看影片</a></li>
+        <li><span data-en="Press kit">主辦素材</span><span class="dl"><a href="img/beatskoo-logo-transparent.png" download data-en="Logo (transparent PNG)">Logo 去背 PNG</a> ・ <a href="img/beatskoo-logo-black.jpg" download data-en="Logo (black JPG)">Logo 黑底 JPG</a></span></li>
+        <li><span data-en="Based in">地點</span><strong data-en="Taipei, Taiwan">台北，台灣</strong></li>
+      </ul>
+      <a class="qr" href="https://www.instagram.com/bbeatskoo/"><img src="img/ig-qr.png" alt="Instagram @bbeatskoo QR code" width="150" height="150"><span><b data-en="Scan to follow">掃描追蹤 IG</b><span data-en="Bookings and enquiries welcome by DM">預約與詢問歡迎直接私訊</span></span></a>
+    </div>
+    <form id="bk">
+      <div><label for="f-name" data-en="Name / Company">姓名 / 公司</label><input id="f-name" required></div>
+      <div><label for="f-mail" data-en="Email or LINE">Email 或 LINE</label><input id="f-mail" required></div>
+      <div><label for="f-type" data-en="Event type">活動類型</label><select id="f-type"><option>夜店 Club</option><option>私人派對</option><option>商業活動</option><option>街舞活動</option><option>其他</option></select></div>
+      <div><label for="f-date" data-en="Date">日期</label><input id="f-date" type="date"></div>
+      <div class="full"><label for="f-venue" data-en="Venue / location">場地 / 地點</label><input id="f-venue"></div>
+      <div class="full"><label for="f-msg" data-en="Details (time, length, music wanted)">活動內容（時段、長度、想要的曲風）</label><textarea id="f-msg"></textarea></div>
+      <div class="full"><button class="btn red" type="submit" data-en="Copy message &amp; DM on Instagram">複製預約訊息，到 IG 私訊</button><p class="hint" data-en="The message is copied for you. Paste it in the Instagram chat and send.">按下後訊息會自動複製，到 IG 私訊貼上送出就完成預約。</p></div>
+      <div class="out" id="out"><pre id="outt"></pre><div class="btns" style="justify-content:flex-start"><button class="btn" type="button" id="cp" data-en="Copy message">複製訊息</button><a class="btn red" href="https://ig.me/m/bbeatskoo" data-en="Open Instagram DM">打開 IG 私訊</a></div></div>
+    </form>
+  </div>
+</div></section>
+
+<style>
+.foot{border-top:1px solid var(--line);padding:30px max(5vw,16px);color:var(--dim)}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}
+.foot b{font:800 20px Cinzel,serif;color:#fff;letter-spacing:.06em}
+.foot a{color:var(--sil)}
+</style>
+<footer class="foot"><div class="wrap"><img src="img/logo-sm.webp" alt="Beatskoo" width="140" height="55"><span>Instagram <a href="https://www.instagram.com/bbeatskoo/">@bbeatskoo</a> ・ <a href="https://www.mixcloud.com/royalmarks/">Mixcloud</a> ・ <a href="https://www.youtube.com/watch?v=9xpuZvd6zck">YouTube</a></span><span>© 2026 DJ Koo</span></div></footer>
+
+<script>
+{
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let lang='zh';
+const notes=document.getElementById('notes');
+notes.innerHTML=['♪','♫','♩','♬','♪','♫','♬'].map((n,i)=>`<i style="left:${8+i*13}%;animation-duration:${7+i%3*2}s;animation-delay:${i*1.1}s">${n}</i>`).join('');
+
+const exp=[
+  {zh:'現役駐場與 2026 演出',en:'Current residencies & 2026',l:[
+    ['2026 – Now','M3 Bistro','Current residency','目前駐場','Resident DJ','','m3bistro'],
+    ['2026 – Now','Loading Taipei','Current residency','目前駐場','Resident DJ','','loading_taipei'],
+    ['2026 – Now','Prohibition Taipei','Current residency','目前駐場','Resident DJ','','prohibition.taipei'],
+    ['2026 – Now','Bonne Nouvelle 西門','Current residency in Ximen','西門町駐場','Resident DJ','','bonnenouvelle.ximen'],
+    ['2026 – Now','Pipe Music Bar','Current residency','目前駐場','Resident DJ','','pipe_music_bar'],
+    ['2026.05.30','歡樂來這里 第三屆里民大會「偶像劇金曲」｜浪漫屋','Idol-drama themed party, opening set 22:00–23:00','偶像劇金曲主題派對，開場 22:00–23:00','Event DJ','v3-01','happy_come_here2023'],
+    ['2026.04.25','歡樂華語之夜｜Ditto Taipei 信義','Mandarin pop party night, 22:00–23:00','華語之夜派對，22:00–23:00','Event DJ','ditto','dittotaipei'],
+    ['2025.12.31','IMBIBE Prom Night 跨年畢業舞會｜Imbibe Taipei','New Year’s Eve prom party, countdown set 22:45–01:00','跨年畢業舞會主題派對，倒數時段 22:45–01:00','NYE DJ','imbibe','imbibe_taipei']]},
+  {zh:'國際與重點演出 2024–2025',en:'International & highlights 2024–2025',l:[
+    ['2025.10.10','TURNTABLE TRAP HOUSE｜Lab8 Tokyo','Japan × Taiwan turntablism showcase in Tokyo','東京 Lab8 日台唱盤交流演出','Taiwan Representative DJ','g3'],
+    ['2025.09','EXIT_Studio 新竹出口','Former residency in Hsinchu; played its themed parties: UKG, Citypop, K-POP, Baile Funk and more','新竹駐場（已結束），參與 UKG、Citypop、K-POP、Baile Funk 等主題派對','Resident DJ','g2','exit._studio'],
+    ['2025','Free 9 Club Taipei','Taipei club residency','台北 Club 駐場','Resident DJ','free9'],
+    ['2025','MMoBar','Bar residency and day club events','酒吧駐場與 Day Club 活動','Resident DJ','g8'],
+    ['2025.10.31','EXIT. Halloween Party #037《猛鬼檳榔攤》','Halloween party in Hsinchu, 22:00 set','新竹萬聖節派對，22:00 開場','Event DJ','g2','exit._studio'],
+    ['2025.06.14','歡樂來這里 第二屆里民大會 Vol.2','Happy Come Here party, second edition','歡樂來這里第二屆里民大會','Event DJ','vol2','happy_come_here2023'],
+    ['2025.05.18','Coffee Rêve｜MMoBar','Guest set','客座演出','Guest DJ',''],
+    ['2025.02.15','4024 Hip-hop Party｜4024 Taipei','Hip-hop party, guest star DAFAA 大法, 21:00–01:00','嘻哈派對，Guest Star：DAFAA 大法，21:00–01:00','Event DJ','p4024',''],
+    ['2024.12.31','Drunk Play 2025 NYE「YOU DRUNK I DRUNK」跨年派對','NYE party headlined by Sam Lin & The Chosens; DJ lineup with Xuan, Andrew, D-Tore','跨年派對，Headline：Sam Lin、The Chosens；與 Xuan、Andrew、D-Tore 同台','NYE DJ','dp','drunk_play']]},
+  {zh:'Club 與派對 2023–2024',en:'Club & party scenes 2023–2024',l:[
+    ['2024.11.30','Rêve Special｜Arvo Coffee','DJ Club day with Wexindrop','與 Wexindrop 合辦 DJ Club','Guest DJ','g7'],
+    ['2024.06.18','如夢搬家倒數派對（饒命）','Moving-out countdown party','搬家倒數派對','Guest DJ',''],
+    ['2024.06.01','Next Level 台美嘻哈之夜｜中原文創園區','Taiwan–US hip-hop night','台美嘻哈之夜','Event DJ',''],
+    ['2024.04.30','Feed My Hood（玄奘嘻文社）','Campus hip-hop event','校園嘻哈活動','Campus Event DJ',''],
+    ['2023.06.03','See U Tomaru（Poplock Park × Dr. Alcohol）','Outdoor party','戶外派對','Outdoor Party DJ','']]},
+  {zh:'Battle 與比賽',en:'Battle & competitions',l:[
+    ['2023.03 – 2023.07','金有 300 Session','Resident battle DJ for dance sessions','街舞 Session 駐場 Battle DJ','Resident Battle DJ',''],
+    ['Experience','Battle beats ・ Cypher ・ Judging','Knows the pace of battles, cyphers and judging rounds','熟悉 Battle、Cypher 與評審環節的節奏與控場','Battle DJ','']]}
+];
+const styles=[
+  ['Mandarin Pop','華語流行','Classic hits remade, new-wave pop, Mandarin hip-hop','經典金曲重製、新派流行、華語嘻哈'],
+  ['Western Pop & Hip-Hop','歐美流行與嘻哈','Top 40, Trap, Drill, Melodic Rap','Top 40、Trap、Drill、Melodic Rap'],
+  ['K-POP','韓國流行音樂','Idol groups, K-HipHop, dance anthems','Idol Groups、K-HipHop、Dance Anthems'],
+  ['House','House','UK Garage (UKG), Tech House','UK Garage (UKG)、Tech House'],
+  ['Global Bass','Global Bass','Baile Funk, Amapiano, Jersey Club','Baile Funk、Amapiano、Jersey Club'],
+  ['Roots','Roots','BoomBap, Funk & Disco','BoomBap、Funk & Disco']
+];
+const pics=[
+  ['imbibe-pano','IMBIBE Prom Night 2026 跨年舞會 ・ DJ Set: Beatskoo DJ Koo, DJ Han','w'],
+  ['ditto','歡樂華語之夜 Happy Come Here Party Night｜Ditto Taipei 2026.04.25','b'],
+  ['dpv','Drunk Play 2025 NYE「YOU DRUNK I DRUNK」跨年派對 2024.12.31','b','v'],
+  ['p4024','4024 Hip-hop Party｜2025.02.15'],
+  ['g2','EXIT. 出口工作室 主題派對｜UKG ・ Citypop ・ All About Band ・ Halloween ・ K-POP Vol.3 ・ Baile Funk'],
+  ['g3','Next Level ・ Turntable Trap House ・ DJ Koo vs 星貿'],
+  ['g4','嘻市集 Time Table'],
+  ['vol3','歡樂來這里 第三屆里民大會｜浪漫屋 2026.05.30','t'],
+  ['vol2','歡樂來這里 第二屆里民大會 Vol.2｜2025.06.14','t','v'],
+  ['g5','Open Deck Night'],
+  ['free9','Free 9 Club Taipei 駐場｜2025.05.09'],
+  ['v2poster','歡樂來這里 第二屆里民大會 Vol.2｜6/14 行前通知'],
+  ['v2a','第二屆里民大會 Vol.2｜DJ Koo 現場'],
+  ['v2b','第二屆里民大會 Vol.2｜全場大合照','x'],
+  ['g7','DJ Club｜Arvo Coffee × Wexindrop'],
+  ['g8','Day Club｜MMoBar']
+];
+const render=()=>{
+  const en=lang==='en';
+  document.getElementById('exp').innerHTML=exp.map(g=>`<div class="group"><h4>${esc(en?g.en:g.zh)}</h4><div class="cards">${
+    g.l.map(([d,t,de,dz,r,img,ig])=>`<article class="card">${img?`<img src="img/${img}.jpg" alt="" loading="lazy">`:''}<div class="b"><span class="d">${esc(d)}</span><h5>${esc(t)}</h5><p>${esc(en?de:dz)}</p><span class="role">${esc(r)}</span>${ig?`<a class="vig" href="https://www.instagram.com/${esc(ig)}/">@${esc(ig)}</a>`:''}</div></article>`).join('')}</div></div>`).join('');
+  document.getElementById('sg').innerHTML=styles.map(([e,z,de,dz])=>`<div class="st"><small>${esc(e===z||en?'STYLE':z)}</small><h4>${esc(e)}</h4><p>${esc(en?de:dz)}</p></div>`).join('');
+};
+const mixes=['2026開工 新的一年','11/24 限定歌單玩法','正統HIPHOP魂vol.1','好聽日本音樂vol.1','喜歡特輯Vol.1','那些年沒有發現的嘻哈','大雜燴'];
+document.getElementById('ml').innerHTML=mixes.map((m,i)=>`<li><a href="https://www.mixcloud.com/royalmarks/"><span class="pl" aria-hidden="true">▶</span><span>${esc(m)}</span><span class="n">MIX ${String(mixes.length-i).padStart(2,'0')}</span></a></li>`).join('');
+const gal=document.getElementById('gal');
+gal.innerHTML=pics.map(([f,c,w,v],i)=>`<figure tabindex="0" data-i="${i}" class="${w==='w'?'wide':w||''}">${v?`<video src="img/${f}.mp4" poster="img/${f}.jpg" autoplay muted loop playsinline aria-label="${esc(c)}"></video>`:`<img src="img/${f}.jpg" alt="${esc(c)}" loading="lazy">`}<figcaption>${esc(c)}</figcaption></figure>`).join('');
+const lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lbc=document.getElementById('lbc');
+const lbv=document.getElementById('lbv');
+const open=i=>{cur=null;lbp.hidden=lbn.hidden=true;const v=pics[i][3];lbi.hidden=!!v;lbv.hidden=!v;if(v){lbv.src=`img/${pics[i][0]}.mp4`;lbv.play().catch(()=>{})}else{lbv.pause();lbi.src=`img/${pics[i][0]}.jpg`}lbi.alt=pics[i][1];lbc.textContent=pics[i][1];lb.classList.add('on');document.getElementById('lbx').focus()};
+gal.addEventListener('click',e=>{const f=e.target.closest('figure');if(f)open(+f.dataset.i)});
+gal.addEventListener('keydown',e=>{const f=e.target.closest('figure');if(f&&(e.key==='Enter'||e.key===' ')){e.preventDefault();open(+f.dataset.i)}});
+const close=()=>{lb.classList.remove('on');lbv.pause();cur=null;lbp.hidden=lbn.hidden=true};
+const albums=[{t:'2026 形象照',te:'2026 Press Photos',d:'可供主辦宣傳使用，點開看大圖',de:'Approved for promoters; tap to view full size',p:'pp',n:7,r:'2/3'},{t:'歡樂來這里 第三屆里民大會「偶像劇金曲」',te:'Happy Come Here Vol.3 – Idol Drama Hits',d:'2026.05.30 ・ 浪漫屋視聽歌唱城',de:'May 30, 2026 ・ Romantic House, Taipei',p:'v3',n:16}];
+let cur=null;
+const albEl=document.getElementById('alb');
+const renderAlb=()=>{const en=lang==='en';albEl.innerHTML=albums.map((a,ai)=>`<div class="album"><div class="album-h"><div><h3>${esc(en?a.te:a.t)}</h3><p>${esc(en?a.de:a.d)}</p></div><span class="n">${a.n} PHOTOS</span></div><div class="ast">${
+  Array.from({length:a.n},(_,k)=>{const id=String(k+1).padStart(2,'0');return `<button style="${a.r?'aspect-ratio:'+a.r+';width:min(44vw,220px)':''}" data-a="${ai}" data-k="${k}" aria-label="${esc(a.t)} ${k+1}"><img src="img/${a.p}-${id}-t.jpg" alt="" loading="lazy"></button>`}).join('')}</div></div>`).join('')};
+const lbp=document.getElementById('lbp'),lbn=document.getElementById('lbn');
+const showA=()=>{const a=albums[cur.a];const id=String(cur.k+1).padStart(2,'0');lbv.pause();lbv.hidden=true;lbi.hidden=false;lbi.src=`img/${a.p}-${id}.jpg`;lbi.alt=a.t;lbc.textContent=`${a.t}（${cur.k+1}/${a.n}）`};
+const openA=(ai,k)=>{cur={a:ai,k};showA();lbp.hidden=lbn.hidden=false;lb.classList.add('on');lbn.focus()};
+const stepA=d=>{if(!cur)return;const n=albums[cur.a].n;cur.k=(cur.k+d+n)%n;showA()};
+albEl.addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(b)openA(+b.dataset.a,+b.dataset.k)});
+lbp.addEventListener('click',()=>stepA(-1));lbn.addEventListener('click',()=>stepA(1));
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('on')||!cur)return;if(e.key==='ArrowRight')stepA(1);if(e.key==='ArrowLeft')stepA(-1)});
+
+document.getElementById('lbx').addEventListener('click',close);
+lb.addEventListener('click',e=>{if(e.target===lb)close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+
+const nodes=[...document.querySelectorAll('[data-en]')];
+nodes.forEach(n=>n.dataset.zh=n.innerHTML);
+const setLang=l=>{lang=l;document.documentElement.lang=l==='en'?'en':'zh-Hant';
+  nodes.forEach(n=>n.innerHTML=l==='en'?n.dataset.en.replace(/&(?!amp;)/g,'&amp;'):n.dataset.zh);
+  document.getElementById('zh').setAttribute('aria-pressed',l==='zh');document.getElementById('en').setAttribute('aria-pressed',l==='en');
+  render();renderAlb();try{localStorage.setItem('koo-lang',l)}catch(e){}};
+document.getElementById('zh').addEventListener('click',()=>setLang('zh'));
+document.getElementById('en').addEventListener('click',()=>setLang('en'));
+let saved='zh';try{saved=localStorage.getItem('koo-lang')||'zh'}catch(e){}
+setLang(saved);
+
+const v=id=>document.getElementById(id).value.trim();
+document.getElementById('bk').addEventListener('submit',e=>{e.preventDefault();
+  const t=lang==='en'
+   ?`Hi DJ Koo, I'd like to book you.\nName/Company: ${v('f-name')}\nContact: ${v('f-mail')}\nEvent type: ${v('f-type')}\nDate: ${v('f-date')||'TBD'}\nVenue: ${v('f-venue')||'TBD'}\nDetails: ${v('f-msg')||'-'}`
+   :`嗨 DJ Koo，想邀請你演出！\n姓名/公司：${v('f-name')}\n聯絡方式：${v('f-mail')}\n活動類型：${v('f-type')}\n日期：${v('f-date')||'待定'}\n場地：${v('f-venue')||'待定'}\n內容：${v('f-msg')||'—'}`;
+  document.getElementById('outt').textContent=t;document.getElementById('out').classList.add('on');
+  const cp=document.getElementById('cp');
+  navigator.clipboard?.writeText(t).then(()=>{cp.textContent=lang==='en'?'Copied':'已複製'}).catch(()=>{});
+  document.getElementById('out').scrollIntoView({block:'nearest'});
+});
+document.getElementById('cp').addEventListener('click',async e=>{const b=e.currentTarget;
+  try{await navigator.clipboard.writeText(document.getElementById('outt').textContent);b.textContent=lang==='en'?'Copied':'已複製'}catch(err){b.textContent=lang==='en'?'Select and copy':'請手動選取複製'}});
+}
+</script>
+</body>
+</html>
